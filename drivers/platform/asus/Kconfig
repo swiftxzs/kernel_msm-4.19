@@ -1,0 +1,50 @@
+# ASUS platform configuration options
+
+config MACH_ASUS
+	bool "ASUS devices"
+	help
+	  Support for ASUS devices.
+
+config MACH_ASUS_2017
+	bool "ASUS 2017 devices"
+	select MACH_ASUS
+	help
+	  Support for ASUS 2017 devices.
+
+config MACH_ASUS_2018
+	bool "ASUS 2018 devices"
+	select MACH_ASUS
+	help
+	  Support for ASUS 2018 devices.
+
+menu "ASUS board selection"
+
+config MACH_ASUS_X00H
+	bool "X00H board"
+	select MACH_ASUS_2017
+	help
+	  Support for the ASUS ZenFone 4 Max (X00H / ZC520KL).
+	  SoCs: MSM8917 / MSM8937.
+
+config MACH_ASUS_X00I
+	bool "X00I board"
+	select MACH_ASUS_2017
+	help
+	  Support for the ASUS ZenFone 4 Max (X00I / ZC554KL).
+	  SoCs: MSM8917 / MSM8937.
+
+config MACH_ASUS_X00P
+	bool "X00P board"
+	select MACH_ASUS_2018
+	help
+	  Support for the ASUS ZenFone Max M1 (X00P).
+	  SoCs: MSM8917 / MSM8937.
+
+config MACH_ASUS_X00R
+	bool "X00R board"
+	select MACH_ASUS_2018
+	help
+	  Support for the ASUS ZenFone Live L1 (X00R).
+	  SoCs: MSM8917 / MSM8937.
+
+endmenu

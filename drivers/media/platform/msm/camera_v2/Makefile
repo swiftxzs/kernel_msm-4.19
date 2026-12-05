@@ -1,3 +1,27 @@
+# The 3.18 Android build had every camera_v2 directory on the global include
+# path. 4.19 kbuild scopes ccflags-y per directory, so propagate the header
+# paths to all camera subdirectories (headers include each other across dirs).
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/io
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/cci
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/csid
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/csid/include
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/csiphy
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor/csiphy/include
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/isp
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/ispif
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/common
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/camera
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/msm_vb2
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/msm_buf_mgr
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/pproc
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/pproc/cpp
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/pproc/vpe
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/jpeg_10
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/jpeg_dma
+subdir-ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/fd
+
 # SPDX-License-Identifier: GPL-2.0-only
 ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2
 ccflags-y += -I $(srctree)/drivers/media/platform/msm/camera_v2/sensor

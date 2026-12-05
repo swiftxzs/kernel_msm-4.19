@@ -54,7 +54,16 @@
 #define FTS_CHIP_IDC            ((FTS_CHIP_TYPE & FLAGBIT(FLAG_IDC_BIT)) == FLAGBIT(FLAG_IDC_BIT))
 #define FTS_HID_SUPPORTTED      ((FTS_CHIP_TYPE & FLAGBIT(FLAG_HID_BIT)) == FLAGBIT(FLAG_HID_BIT))
 
-#define FTS_CHIP_TYPE_MAPPING {{0x81, 0x54, 0x52, 0x54, 0x52, 0x00, 0x00, 0x54, 0x5C}}
+/*
+ * X00I uses an FT5436-class controller that reports 0x5422 through
+ * FTS_REG_CHIP_ID/FTS_REG_CHIP_ID2.  This is the same ID entry the ASUS
+ * 3.18 X00I ft5436 driver used.  The FT3518 entry is kept for the other
+ * msm8937/msm8953 boards that share this driver.
+ */
+#define FTS_CHIP_TYPE_MAPPING { \
+	{0x81, 0x54, 0x52, 0x54, 0x52, 0x00, 0x00, 0x54, 0x5C}, \
+	{0x02, 0x54, 0x22, 0x54, 0x22, 0x00, 0x00, 0x54, 0x2C}, \
+}
 
 #define FILE_NAME_LENGTH                    128
 #define ENABLE                              1

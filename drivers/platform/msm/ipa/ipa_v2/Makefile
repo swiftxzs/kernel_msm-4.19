@@ -1,3 +1,6 @@
+
+# Local trace header (include/trace/define_trace.h uses ./ipa_trace.h)
+CFLAGS_ipa.o := -I$(src)
 # SPDX-License-Identifier: GPL-2.0-only
 
 obj-$(CONFIG_IPA) += ipat.o
