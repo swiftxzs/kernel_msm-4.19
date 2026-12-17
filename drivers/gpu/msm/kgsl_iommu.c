@@ -1809,8 +1809,10 @@ static unsigned int _get_protection_flags(struct kgsl_pagetable *pt,
 	if (memdesc->flags & KGSL_MEMFLAGS_GPUREADONLY)
 		flags &= ~IOMMU_WRITE;
 
+#ifndef CONFIG_MACH_ASUS_X00I
 	if (memdesc->priv & KGSL_MEMDESC_PRIVILEGED)
 		flags |= IOMMU_PRIV;
+#endif
 
 	if (memdesc->flags & KGSL_MEMFLAGS_IOCOHERENT)
 		flags |= IOMMU_CACHE;

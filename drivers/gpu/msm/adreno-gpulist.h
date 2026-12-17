@@ -292,8 +292,12 @@ static const struct adreno_a5xx_core adreno_gpu_core_a504 = {
 static const struct adreno_a5xx_core adreno_gpu_core_a505 = {
 	.base = {
 		DEFINE_ADRENO_REV(ADRENO_REV_A505, 5, 0, 5, ANY_ID),
+#ifdef CONFIG_MACH_ASUS_X00I
+		.features = ADRENO_64BIT,
+#else
 		.features = ADRENO_PREEMPTION | ADRENO_64BIT |
 			ADRENO_CONTENT_PROTECTION | ADRENO_CPZ_RETENTION,
+#endif
 		.gpudev = &adreno_a5xx_gpudev,
 		.gmem_size = (SZ_128K + SZ_8K),
 		.busy_mask = 0xfffffffe,
@@ -301,7 +305,9 @@ static const struct adreno_a5xx_core adreno_gpu_core_a505 = {
 	},
 	.pm4fw_name = "a530_pm4.fw",
 	.pfpfw_name = "a530_pfp.fw",
+#ifndef CONFIG_MACH_ASUS_X00I
 	.zap_name = "a506_zap",
+#endif
 	.hwcg = a50x_hwcg_regs,
 	.hwcg_count = ARRAY_SIZE(a50x_hwcg_regs),
 	.vbif = a530_vbif_regs,
